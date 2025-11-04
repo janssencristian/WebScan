@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Editar Target</h2>
+  <form action="/target/{{ target.id }}/edit" method="post">
+    <div class="mb-3">
+      <label for="ip_or_hostname" class="form-label">Endereço IP ou Hostname</label>
+      <input type="text" class="form-control" id="ip_or_hostname" name="ip_or_hostname"
+             value="{{ target.ip_or_hostname }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Descrição</label>
+      <textarea class="form-control" id="description" name="description"
+                rows="3">{{ target.description }}</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar alterações</button>
+    <a href="/target/{{ target.id }}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

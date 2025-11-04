@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Novo Target</h3>
+<form id="form-target" onsubmit="saveTarget(event)">
+  <div class="mb-3">
+    <label for="ip_or_hostname" class="form-label">IP ou Hostname</label>
+    <input type="text" class="form-control" id="ip_or_hostname" name="ip_or_hostname" placeholder="ex: 192.168.0.10 ou example.local" required>
+  </div>
+  <div class="mb-3">
+    <label for="description" class="form-label">Descrição</label>
+    <textarea class="form-control" id="description" name="description"></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Salvar</button>
+</form>
+<script>
+function saveTarget(evt) {
+  evt.preventDefault();
+  const data = {
+    ip_or_hostname: document.getElementById('ip_or_hostname').value,
+    description: document.getElementById('description').value
+  };
+  fetch('/api/targets', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  }).then(r => r.json()).then(resp => {
+    if (resp.id) {
+      window.location = '/';
+    } else {
+      alert(JSON.stringify(resp));
+    }
+  });
+}
+</script>
+{% endblock %}

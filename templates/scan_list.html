@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Scans</h3>
+<table class="table table-striped">
+  <thead>
+    <tr><th>ID</th><th>Target</th><th>Iniciado</th><th>Status</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+    {% for s in scans %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.target.ip_or_hostname }}</td>
+      <td>{{ s.started_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td><span class="badge {{ 'bg-success' if s.status=='DONE' else 'bg-warning' if s.status=='RUNNING' else 'bg-danger' if s.status=='FAILED' else 'bg-secondary' }}">{{ s.status }}</span></td>
+      <td><a class="btn btn-sm btn-primary" href="{{ url_for('scan_result_view', scan_id=s.id) }}">Ver</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">Nenhum scan</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

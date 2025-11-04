@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Targets cadastrados</h2>
+
+  <a href="/targets/new" class="btn btn-primary mb-3">Novo Target</a>
+
+  {% if targets %}
+  <div class="list-group">
+    {% for target in targets %}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ target.ip_or_hostname }}</strong>
+        {% if target.description %}
+        - {{ target.description }}
+        {% endif %}
+        <br>
+        <small class="text-muted">
+          Criado: {{ target.created_at.strftime('%Y-%m-%d %H:%M') }}
+        </small>
+      </div>
+      <div>
+        <form action="/scan/{{ target.id }}" method="post" class="d-inline">
+          <button type="submit" class="btn btn-success btn-sm">Scan</button>
+        </form>
+        <a href="/target/{{ target.id }}" class="btn btn-secondary btn-sm">Ver</a>
+      </div>
+      <div>
+        <strong>{{ target.ip_or_hostname }}</strong>
+        {% if target.description %}
+          - {{ target.description }}
+        {% endif %}
+      </div>
+      <div>
+        <a href="/target/{{ target.id }}" class="btn btn-sm btn-outline-primary">Ver</a>
+        <a href="/target/{{ target.id }}/edit" class="btn btn-sm btn-outline-warning">Editar</a>
+        <form action="/target/{{ target.id }}/delete" method="post" class="d-inline"
+              onsubmit="return confirm('Tem certeza que deseja excluir este target?');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Nenhum target cadastrado.</p>
+  {% endif %}
+</div>
+{% endblock %}

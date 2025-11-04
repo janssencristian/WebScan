@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Resultado do Scan #{{ scan.id }}</h3>
+<p>Target: <strong>{{ scan.target.ip_or_hostname }}</strong></p>
+<p>Status: <strong>{{ scan.status }}</strong> Iniciado: {{ scan.started_at.strftime('%Y-%m-%d %H:%M') }} - Final: {{ scan.finished_at.strftime('%Y-%m-%d %H:%M') if scan.finished_at else '---' }}</p>
+
+<h4>Portas encontradas</h4>
+<table class="table table-bordered">
+  <thead><tr><th>Porta</th><th>Protocolo</th><th>Estado</th><th>Serviço</th><th>Extra</th></tr></thead>
+  <tbody>
+    {% for p in scan.ports %}
+      <tr>
+        <td>{{ p.port }}</td>
+        <td>{{ p.protocol }}</td>
+        <td>{{ p.state }}</td>
+        <td>{{ p.service }}</td>
+        <td>{{ p.extra_info }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">Nenhuma porta encontrada</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h4>Vulnerabilidades apontadas</h4>
+<ul class="list-group">
+  {% for v in scan.vulnerabilities %}
+    <li class="list-group-item">
+      <strong>[{{ v.severity }}]</strong> {{ v.title }} <div class="small text-muted">{{ v.note }}</div>
+    </li>
+  {% else %}
+    <li class="list-group-item">Nenhuma vulnerabilidade registrada.</li>
+  {% endfor %}
+</ul>
+
+<h5 class="mt-4">Raw output</h5>
+<pre style="background:#f7f7f7; padding:10px; border-radius:4px;">{{ scan.raw_output or 'Sem saída' }}</pre>
+
+{% endblock %}

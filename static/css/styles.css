@@ -1,0 +1,38 @@
+/* styles.css - uso extenso de CSS para atender requisito */
+:root {
+  --primary: #0d6efd;
+  --muted: #6c757d;
+  --card-radius: 12px;
+}
+
+/* small style tweaks to demonstrate custom styling */
+body {
+  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fb 100%);
+  color: #222;
+}
+
+.navbar-brand { font-weight: 700; letter-spacing: 0.4px; }
+
+.card {
+  border-radius: var(--card-radius);
+  box-shadow: 0 6px 18px rgba(28, 40, 50, 0.05);
+}
+
+/* responsive improvements */
+@media (max-width: 767px) {
+  .navbar { padding: 0.5rem 1rem; }
+  .container { padding: 0 0.5rem; }
+}
+
+/* table hover */
+.table tbody tr:hover { background: rgba(13,110,253,0.03); }
+
+/* badge custom */
+.badge { font-size: 0.9rem; }
+
+/* button subtle */
+.btn-outline-success { border-radius: 8px; padding: 0.3rem 0.6rem; }
+
+/* small utilidades para o projeto */
+.small-muted { color: var(--muted); font-size: .9rem; }

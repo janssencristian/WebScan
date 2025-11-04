@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h2>Targets cadastrados</h2>
+    <a class="btn btn-primary mb-3" href="{{ url_for('target_form') }}">Novo Target</a>
+    <div class="list-group">
+      {% for t in targets %}
+      <div class="list-group-item d-flex justify-content-between align-items-start">
+        <div>
+          <strong>{{ t.ip_or_hostname }}</strong> <small class="text-muted">- {{ t.description }}</small>
+          <div class="small text-muted">Criado: {{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        </div>
+        <div>
+          <a class="btn btn-sm btn-outline-success" href="#" onclick="startScan({{ t.id }})">Scan</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('targets_list') }}">Ver</a>
+        </div>
+      </div>
+      {% else %}
+      <div class="alert alert-warning">Nenhum target cadastrado ainda.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <h4>Como usar</h4>
+    <p>Cadastre um host (IP/hostname) que você possui ou tem permissão para testar. Clique em <b>Scan</b> para iniciar o nmap.</p>
+  </div>
+</div>
+{% endblock %}

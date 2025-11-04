@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Detalhes do Target</h2>
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ target.ip_or_hostname }}</h5>
+      <p class="card-text">
+        <strong>Descrição:</strong> {{ target.description or '—' }}<br>
+        <strong>Criado em:</strong> {{ target.created_at.strftime('%Y-%m-%d %H:%M') }}
+      </p>
+
+      <form action="/scan/{{ target.id }}" method="post" class="d-inline">
+        <button type="submit" class="btn btn-success">Iniciar Scan</button>
+      </form>
+      <a href="/target/{{ target.id }}/edit" class="btn btn-warning">Editar</a>
+
+      <form action="/target/{{ target.id }}/delete" method="post" class="d-inline"
+            onsubmit="return confirm('Tem certeza que deseja excluir este target?');">
+        <button type="submit" class="btn btn-danger">Excluir</button>
+      </form>
+
+      <a href="/" class="btn btn-secondary">Voltar</a>
+    </div>
+  </div>
+
+  <!-- tabela de scans -->
+  <h4>Scans realizados</h4>
+  {% if scans %}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Data</th>
+        <th>Status</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for scan in scans %}
+      <tr>
+        <td>{{ scan.id }}</td>
+        <td>{{ scan.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ scan.status }}</td>
+        <td><a href="/scan_result/{{ scan.id }}" class="btn btn-sm btn-outline-primary">Ver</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Nenhum scan realizado ainda.</p>
+  {% endif %}
+</div>
+{% endblock %}
